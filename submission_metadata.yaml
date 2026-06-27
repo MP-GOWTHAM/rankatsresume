@@ -1,0 +1,56 @@
+team_name: "TEAM GG"
+
+primary_contact:
+  name: "GOWTHAM MP"
+  email: "murugesan.gap@gmail.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "GOWTHAM MP"
+    email: "murugesan.gap@gmail.com"
+    role: "Team Lead"
+
+github_repo: "https://github.com/MP-GOWTHAM/indiaruns"
+
+sandbox_link: "https://huggingface.co/spaces/gowtham-mp/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Windows 11 Pro"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.14"
+  os: "Windows 11 Pro 10.0.26200"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 15
+
+ai_tools_used:
+  - "None"
+
+ai_usage_summary: |
+  No AI tools used during ranking. Sentence-transformers (all-MiniLM-L6-v2)
+  used for offline embedding pre-computation only. No candidate data was
+  fed to any hosted LLM during the ranking step.
+
+methodology_summary: |
+  Hybrid AI ranker combining sentence-transformer semantic embeddings
+  (all-MiniLM-L6-v2, 384-d) with multi-dimensional rule-based scoring.
+  Semantic score (35%) captures latent role similarity from candidate
+  summaries and career descriptions via cosine similarity with an encoded
+  JD query. Rule-based score (65%) covers eight weighted dimensions:
+  title relevance (25%), core skills (20%), career trajectory (20%),
+  broad skills (10%), experience band (10%), location + education +
+  assessments (15%). A multiplicative behavioral multiplier (0.3x-1.2x)
+  from 12 engagement signals adjusts the fused score. Honeypot detection
+  filters ~42 impossible profiles. Pre-computation ~15 min CPU; ranking
+  ~30 seconds. Zero API calls, CPU-only, <500MB RAM.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

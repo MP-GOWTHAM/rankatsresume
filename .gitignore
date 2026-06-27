@@ -1,0 +1,5 @@
+challenge_data/
+test_output.csv
+__pycache__/
+*.pyc
+artifacts/
